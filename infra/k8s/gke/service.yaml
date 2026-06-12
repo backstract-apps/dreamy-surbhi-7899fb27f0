@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: dreamy-surbhi-7899fb27f0-srv
+  namespace: apps-release
+spec:
+  selector:
+    app: dreamy-surbhi-7899fb27f0
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: NodePort

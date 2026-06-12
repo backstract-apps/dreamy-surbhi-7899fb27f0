@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: dreamy-surbhi-7899fb27f0-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-west-1-backstractelb-a3b899-coll-927954b4b2104d9c84f6ee6d7e85b7ce/ # e.g. /infallible-naveen-... dreamy-surbhi-7899fb27f0/
+  scaleTargetRef:
+    name: dreamy-surbhi-7899fb27f0-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: dreamy-surbhi-7899fb27f0-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
